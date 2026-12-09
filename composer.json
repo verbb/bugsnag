@@ -45,5 +45,8 @@
         "handle": "bugsnag",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/bugsnag/craft-5/CHANGELOG.md",
         "class": "verbb\\bugsnag\\Bugsnag"
+    },
+    "config": {
+        "sort-packages": true
     }
 }
