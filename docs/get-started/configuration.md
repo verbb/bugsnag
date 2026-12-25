@@ -173,7 +173,7 @@ HTTP status codes to exclude from the Yii log target.
 
 **Type:** `array` · **Default:** `[]`
 
-Message text patterns to exclude from the Yii log target.
+Text to look for in log messages. A message containing any of these values is excluded from the Yii log target. Matching is case-sensitive, and regular expressions and wildcards aren't supported.
 :::
 
 ::: reference

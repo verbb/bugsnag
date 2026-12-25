@@ -2,13 +2,13 @@
 
 Connect the plugin to your Bugsnag project using `serverApiKey` for PHP reporting and `browserApiKey` for browser reporting in [Configuration](docs:get-started/configuration). They serve different reporting paths; configuring one does not initialise the other.
 
-On a development installation, place this temporary call in a Twig template and load it once:
+To test PHP reporting, run this command from your Craft project root. It sends a single exception to Bugsnag:
 
-```twig
-{% do craft.bugsnag.handleException('Documentation connection test') %}
+```shell
+php craft exec '\verbb\bugsnag\Bugsnag::$plugin->getService()->handleException(new \Exception("Documentation connection test"))'
 ```
 
-Find that message in the intended Bugsnag project and check its environment and request context. Remove the call after testing. If it is missing, check the key and the plugin's reporting settings before adding further instrumentation.
+Find that message in the intended Bugsnag project and check its release stage. If it is missing, check the key, and check that the `releaseStage` setting is one of the values in `notifyReleaseStages`, before adding further instrumentation.
 
 ## Early PHP Reporting
 We recommend adding the following to your `config/app.php` file. This will capture early initialization errors.
@@ -93,11 +93,13 @@ If you are using the browser JavaScript client, you can also leave browser-side 
 </script>
 ```
 
-### Throwing an Exception from Templates
-You can trigger an exception from your templates.
+### Reporting an Exception from Templates
+You can report an exception from your templates, when a module or plugin passes one to the template. In this example, `importError` is a PHP exception object. A plain string isn't accepted.
 
 ```twig
-{% do craft.bugsnag.handleException('Something went terribly wrong.') %}
+{% if importError is defined and importError %}
+    {% do craft.bugsnag.handleException(importError) %}
+{% endif %}
 ```
 
 ## Using the Yii Log Target
@@ -129,6 +131,7 @@ return [
                         'enabled' => App::env('CRAFT_ENVIRONMENT') !== 'dev',
                         'serverApiKey' => App::env('BUGSNAG_SERVER_API_KEY'),
                         'releaseStage' => App::env('CRAFT_ENVIRONMENT') ?: 'production',
+                        'notifyReleaseStages' => ['production', 'staging'],
                         'levels' => ['error', 'warning'],
                         'exceptCodes' => [403, 404],
                     ]);
@@ -138,3 +141,5 @@ return [
     ],
 ];
 ```
+
+A target registered here doesn't use the settings in `config/bugsnag.php`, so set each option you need on the target itself. Include every release stage that should send log messages in `notifyReleaseStages`, which only contains `production` by default.
