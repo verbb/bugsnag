@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed browser reports losing values from the `metaData` setting when a template adds metadata to the same group.
+
 ## 5.0.8 - 2026-11-01
 
 ### Fixed

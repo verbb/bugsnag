@@ -140,7 +140,7 @@ class Settings extends Model
 
     public function getMetadata(): array
     {
-        return array_merge($this->metaData, Bugsnag::$plugin->getService()->metadata);
+        return array_replace_recursive($this->metaData, Bugsnag::$plugin->getService()->metadata);
     }
 
     public function getUser(): array
